@@ -48,3 +48,10 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+gem "dotenv", "~> 3.2", groups: [:development, :test]
+
+gem "rack-cors", "~> 3.0"
+gem "jwt", "~> 3.4"
+
+gem "rspec-rails", "~> 8.1", groups: [:development, :test]
