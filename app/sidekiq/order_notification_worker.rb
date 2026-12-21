@@ -4,6 +4,15 @@ class OrderNotificationWorker
 
   sidekiq_options queue: :default, retry: 5
 
+  # Logs a structured error alert when all retries are exhausted and the job moves to the Dead set.
+  sidekiq_retries_exhausted do |msg, ex|
+    Rails.logger.error(
+      "[OrderNotificationWorker] Retries exhausted — moving job to Dead set: " \
+      "jid=#{msg['jid']} args=#{msg['args'].inspect} " \
+      "error=#{ex.class}: #{ex.message}"
+    )
+  end
+
   # Loads the order and its customer, then posts a notification payload to NotificationClient.
   # No-ops silently if the order no longer exists.
   def perform(order_id)

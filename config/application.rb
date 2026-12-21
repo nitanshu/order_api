@@ -31,5 +31,7 @@ module OrderApi
 
     # Avoid Rails falling back to example.com when generating URLs outside a request.
     routes.default_url_options[:host] = ENV.fetch("APP_HOST", "localhost")
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use ActionDispatch::Session::CookieStore, key: "_order_api_sidekiq"
   end
 end
