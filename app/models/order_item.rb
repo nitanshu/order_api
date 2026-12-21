@@ -1,3 +1,4 @@
+# Represents an individual SKU line item belonging to an Order.
 class OrderItem < ApplicationRecord
   belongs_to :order
 

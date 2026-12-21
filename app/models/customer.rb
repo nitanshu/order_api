@@ -1,3 +1,4 @@
+# Represents an API customer who owns orders and authenticates via email-issued JWTs.
 class Customer < ApplicationRecord
   has_many :orders, dependent: :destroy
 

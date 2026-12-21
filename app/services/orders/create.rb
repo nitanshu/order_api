@@ -2,9 +2,11 @@ require "bigdecimal"
 require "securerandom"
 
 module Orders
+  # Creates an Order and its associated OrderItems atomically inside a database transaction.
   class Create
     INITIAL_STATUS = "pending_inventory"
 
+    # Convenience entry point to instantiate and run the order creation service.
     def self.call(customer:, items:)
       new(customer: customer, items: items).call
     end
@@ -14,6 +16,8 @@ module Orders
       @items = items
     end
 
+    # Validates items, computes the total amount, and persists the Order and OrderItems atomically.
+    # Raises ArgumentError if `items` is empty.
     def call
       raise ArgumentError, "items cannot be empty" if @items.blank?
 
@@ -43,6 +47,7 @@ module Orders
 
     private
 
+    # Coerces an item hash/params object into symbolized keys with integer quantity and BigDecimal unit_price.
     def normalize_item(item)
       hash = item.to_h.symbolize_keys
       {
@@ -52,6 +57,7 @@ module Orders
       }
     end
 
+    # Generates a unique order number in the format `ORD-<unix_timestamp>-<random_hex>`.
     def generate_order_number
       "ORD-#{Time.current.to_i}-#{SecureRandom.hex(4)}"
     end

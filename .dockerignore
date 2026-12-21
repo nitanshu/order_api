@@ -1,0 +1,18 @@
+# Ignore git, env files, logs, tmp, and tests
+.git
+.gitignore
+.github
+.env*
+.rspec
+.rubocop.yml
+
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+/storage/*
+!/storage/.keep
+
+/spec
+*.md

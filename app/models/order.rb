@@ -1,3 +1,4 @@
+# Represents a customer order containing one or more OrderItem line items.
 class Order < ApplicationRecord
   belongs_to :customer
   has_many :order_items, dependent: :destroy
