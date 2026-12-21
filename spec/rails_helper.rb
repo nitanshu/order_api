@@ -66,6 +66,11 @@ RSpec.configure do |config|
   # To enable this behaviour uncomment the line below.
   # config.infer_spec_type_from_file_location!
 
+  # Override Rails's default www.example.com test host in request specs.
+  config.before(:each, type: :request) do
+    host! ENV.fetch("APP_HOST", "localhost")
+  end
+
   # Filter lines from Rails gems in backtraces.
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:

@@ -28,5 +28,8 @@ module OrderApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # Avoid Rails falling back to example.com when generating URLs outside a request.
+    routes.default_url_options[:host] = ENV.fetch("APP_HOST", "localhost")
   end
 end
