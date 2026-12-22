@@ -11,6 +11,10 @@ class OrderEventsProducer
     publish(order, event_type: "order.succeeded", extra: { status: order.status })
   end
 
+  def self.publish_order_failed(order, reason: "insufficient_stock")
+    publish(order, event_type: "order.failed", extra: { reason: reason, status: order.status })
+  end
+
   def self.publish(order, event_type:, extra: {})
     payload = {
       event_type: event_type,
