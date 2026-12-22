@@ -7,7 +7,8 @@ class Order < ApplicationRecord
   validates :status, presence: true
   validates :total_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
 
-  after_commit :enqueue_order_notification, on: :create
+  # Commented out to avoid duplicate email from HTTP step; notifications now flow via Kafka order.succeeded
+  # after_commit :enqueue_order_notification, on: :create
   after_commit :publish_order_created_event, on: :create
 
   private

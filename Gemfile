@@ -59,3 +59,5 @@ gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 gem "sidekiq", "~> 8.1"
 
 gem "karafka", ">= 2.6.0"
+
+gem "byebug"  
