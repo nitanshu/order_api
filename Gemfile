@@ -52,7 +52,7 @@ end
 gem "dotenv", "~> 3.2", groups: [ :development, :test ]
 
 gem "rack-cors", "~> 3.0"
-gem "jwt", "~> 3.4"
+gem "jwt", "~> 3.5"
 
 gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 
